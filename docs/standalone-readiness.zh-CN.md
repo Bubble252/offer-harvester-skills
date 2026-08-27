@@ -28,3 +28,14 @@ make verify
 ```
 
 检查器会拒绝缺失 manifest、缺失 schema、fixture 覆盖不足、类似真实邮箱、URL、API key、不安全写入，以及单个 Skill 目录内误放 `README.md`。
+
+## Runner 里程碑
+
+本仓库现在包含 Python package 和 CLI 骨架：
+
+- `pyproject.toml` 与 `setup.py`，用于本地 editable 安装。
+- `src/offer_harvester_skills/`，用于 catalog 读取、schema 校验、fixture 校验、mock 执行和 Offer Harvester HTTP 宿主调用。
+- `offer-harvester-skill` 命令行入口。
+- `tests/`，用于 runner 与 adapter 兼容性检查。
+
+这只是 runner 基础，不是公开 PyPI 发布。等 host adapter 契约和 schema 兼容性至少连续两个版本稳定后，再手动发布 package。

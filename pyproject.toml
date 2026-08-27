@@ -1,0 +1,25 @@
+[project]
+name = "offer-harvester-skills"
+version = "0.1.0"
+description = "Standalone-ready Product Skill contracts for Offer Harvester."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+authors = [{ name = "Offer Harvester contributors" }]
+keywords = ["agent", "skills", "graduate-application", "offer-harvester"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[project.scripts]
+offer-harvester-skill = "offer_harvester_skills.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

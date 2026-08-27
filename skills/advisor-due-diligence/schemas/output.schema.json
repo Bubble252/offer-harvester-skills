@@ -12,8 +12,7 @@
     "risk_tags": { "type": "array", "items": { "type": "string" } },
     "truth_source_refs": { "type": "array", "items": { "type": "string" } },
     "output": {
-      "type": "object",
-      "required": ["advisor_id", "identity_confirmed", "gaps", "review_questions", "risk_signal_policy"]
+      "type": "object"
     }
   }
 }

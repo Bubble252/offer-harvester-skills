@@ -27,6 +27,11 @@ Offer Harvester Skills 在包层面尽量保持宿主无关，但 Product Skill 
 6. 只持久化 candidate execution 记录；
 7. 向用户展示证据和 no-send 边界。
 
+Python runner 第一版提供两个 adapter：
+
+- `LocalMockAdapter`：校验输入并返回 synthetic fixture 输出。
+- `OfferHarvesterHTTPAdapter`：调用 Offer Harvester 宿主的 `/api/plugin/skills/{skill_id}/run`，并拒绝不保持 `no_send=true` 和 `requires_user_confirmation=true` 的响应。
+
 ## 禁止的宿主捷径
 
 宿主 adapter 不能让 Skill 结果绕过正常 Offer Harvester 复核门槛去发送邮件、提交申请、冒充推荐人、覆盖 confirmed facts 或提升 memory。

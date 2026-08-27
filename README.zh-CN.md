@@ -50,8 +50,44 @@ make verify
 
 该命令会运行 standalone readiness 检查、打印受 manifest 约束的导出清单、编译 Python 工具，并检查文本空白问题。
 
+## 本地 CLI
+
+以 editable 模式安装 runner：
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --no-use-pep517 -e .
+```
+
+在旧版或离线 pip 环境中使用 `--no-use-pep517`。该 package 没有运行时依赖。
+
+常用命令：
+
+```bash
+offer-harvester-skill list
+offer-harvester-skill validate-fixtures
+offer-harvester-skill build-payload --skill contact-email-coach \
+  --input skills/contact-email-coach/fixtures/happy-path.json
+offer-harvester-skill run --skill contact-email-coach \
+  --adapter mock \
+  --case contact-happy-path \
+  --input skills/contact-email-coach/fixtures/happy-path.json
+```
+
+HTTP adapter 与 Offer Harvester 的 candidate endpoint 保持同一形状：
+
+```bash
+offer-harvester-skill run --skill advisor-due-diligence \
+  --adapter http \
+  --base-url http://127.0.0.1:8000 \
+  --token "$OFFER_HARVESTER_PLUGIN_TOKEN" \
+  --input advisor-input.json
+```
+
+HTTP 模式只调用 `/api/plugin/skills/{skill_id}/run`，并且仍要求宿主返回 `no_send=true` 与 `requires_user_confirmation=true`。
+
 ## 宿主集成
 
 这些 Skill 设计为由 Offer Harvester Skill Lab 或 DeepSeek Harness adapter 这类宿主调用。见 [宿主集成](docs/host-integration.zh-CN.md)。
 
-它们当前还不是独立应用、npm/PyPI 包、浏览器插件或 OAuth/邮件客户端。
+它们当前还不是独立应用、已发布的 npm/PyPI 包、浏览器插件或 OAuth/邮件客户端。

@@ -27,6 +27,11 @@ A host adapter should:
 6. persist only candidate execution records;
 7. show the user the evidence and no-send boundary.
 
+The Python runner provides two first adapters:
+
+- `LocalMockAdapter`: validates input and returns a synthetic fixture output.
+- `OfferHarvesterHTTPAdapter`: calls `/api/plugin/skills/{skill_id}/run` on an Offer Harvester host and rejects responses that do not preserve `no_send=true` and `requires_user_confirmation=true`.
+
 ## Forbidden Host Shortcuts
 
 Do not let a host adapter send email, submit applications, impersonate recommenders, overwrite confirmed facts, or promote memory from a Skill result without the normal Offer Harvester review gates.

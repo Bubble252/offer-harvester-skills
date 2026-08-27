@@ -28,3 +28,14 @@ make verify
 ```
 
 The checker rejects missing manifests, missing schemas, insufficient fixture coverage, real-looking emails, URLs, API keys, unsafe writes, and accidental `README.md` files inside individual Skill folders.
+
+## Runner Milestone
+
+The repository now includes a Python package and CLI skeleton:
+
+- `pyproject.toml` and `setup.py` for editable local installation.
+- `src/offer_harvester_skills/` for catalog loading, schema validation, fixture validation, mock execution, and Offer Harvester HTTP host calls.
+- `offer-harvester-skill` console command.
+- `tests/` for runner and adapter compatibility checks.
+
+This is a runner foundation, not a public PyPI release. Keep package publication manual until the host adapter contract and schema compatibility stay stable across at least two releases.

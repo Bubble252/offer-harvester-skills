@@ -50,8 +50,44 @@ make verify
 
 This runs the standalone readiness checker, prints the manifest-bound export plan, compiles the Python tools, and checks staged text whitespace.
 
+## Local CLI
+
+Install the runner in editable mode:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --no-use-pep517 -e .
+```
+
+Use `--no-use-pep517` when running with older or offline pip environments. The package has no runtime dependencies.
+
+Commands:
+
+```bash
+offer-harvester-skill list
+offer-harvester-skill validate-fixtures
+offer-harvester-skill build-payload --skill contact-email-coach \
+  --input skills/contact-email-coach/fixtures/happy-path.json
+offer-harvester-skill run --skill contact-email-coach \
+  --adapter mock \
+  --case contact-happy-path \
+  --input skills/contact-email-coach/fixtures/happy-path.json
+```
+
+The HTTP adapter keeps the same candidate endpoint shape as Offer Harvester:
+
+```bash
+offer-harvester-skill run --skill advisor-due-diligence \
+  --adapter http \
+  --base-url http://127.0.0.1:8000 \
+  --token "$OFFER_HARVESTER_PLUGIN_TOKEN" \
+  --input advisor-input.json
+```
+
+HTTP mode only calls `/api/plugin/skills/{skill_id}/run` and still requires the host to return `no_send=true` and `requires_user_confirmation=true`.
+
 ## Host Integration
 
 These Skills are designed to be called by a host such as Offer Harvester Skill Lab or a DeepSeek Harness adapter. See [Host Integration](docs/host-integration.md).
 
-They are not yet standalone applications, npm/PyPI packages, browser extensions, or OAuth/email clients.
+They are not yet standalone applications, published npm/PyPI packages, browser extensions, or OAuth/email clients.
