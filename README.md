@@ -33,6 +33,9 @@ packages/
   sdk-js/
     src/
     tests/
+apps/
+  web/
+  browser-extension/
 ```
 
 Each Skill package contains:
@@ -52,7 +55,9 @@ Each Skill package contains:
 make verify
 ```
 
-This runs the standalone readiness checker, prints the manifest-bound export plan, compiles the Python tools, and checks staged text whitespace.
+This runs the standalone readiness checker, prints the manifest-bound export plan, builds the
+Web App, packages the browser extension, compiles the Python tools, and checks staged text
+whitespace.
 
 ## TypeScript-Facing SDK
 
@@ -65,7 +70,8 @@ npm --prefix packages/sdk-js test
 ```
 
 It provides catalog and manifest loading, lightweight JSON Schema validation, request payload
-builders, a local mock adapter, and an Offer Harvester HTTP adapter. The HTTP adapter only calls
+builders, a local mock adapter, an Offer Harvester HTTP adapter, and a browser-safe host client.
+The HTTP adapter only calls
 the candidate endpoint and rejects a host response unless it preserves `no_send=true` and
 `requires_user_confirmation=true`.
 
@@ -86,9 +92,19 @@ const result = await adapter.run({
 });
 ```
 
-This is not an npm registry release yet. The runtime uses ESM JavaScript with `.d.ts` declarations
-so the contract can stabilize before a TypeScript build, bundle, and public publication workflow
-are introduced.
+This is not an npm registry release yet. The SDK uses ESM JavaScript with `.d.ts` declarations;
+the Vite application is the first real browser consumer, while public package publication remains
+manual until host compatibility has stayed stable across two releases.
+
+## Product Surfaces
+
+- [Skill Web App](docs/web-app.md): React workbench with local demo candidates and optional
+  scoped-host execution.
+- [Browser Companion](docs/browser-extension.md): Chrome/Edge MV3 capture of selected public page
+  text into unverified evidence candidates.
+
+Both surfaces reuse the Offer Harvester logo and browser-safe SDK. Neither can bypass the host
+control plane, send mail, automatically collect pages, or turn candidates into trusted writes.
 
 ## Local CLI
 
@@ -130,4 +146,5 @@ HTTP mode only calls `/api/plugin/skills/{skill_id}/run` and still requires the 
 
 These Skills are designed to be called by a host such as Offer Harvester Skill Lab or a DeepSeek Harness adapter. See [Host Integration](docs/host-integration.md).
 
-They are not yet standalone applications, published npm/PyPI packages, browser extensions, or OAuth/email clients.
+The repository now includes a local Web App and unpacked Chrome/Edge extension. It is not yet a
+published npm/PyPI package, a store-listed extension, or an OAuth/email client.

@@ -34,17 +34,19 @@ The Python runner provides two first adapters:
 
 ## JavaScript SDK
 
-`packages/sdk-js/` provides the same low-risk host boundary for Node 18+ hosts. It is intended
-for a future DSH host, browser extension, or standalone Skill web app:
+`packages/sdk-js/` provides the same low-risk host boundary for Node 18+ hosts and browser
+clients:
 
 - `SkillRepository` loads the catalog, manifest, schemas, and synthetic fixtures.
 - `buildRequestPayload` normalizes the three current Product Skill payloads.
 - `LocalMockAdapter` validates a fixture-backed candidate flow.
 - `OfferHarvesterHttpAdapter` calls only `/api/plugin/skills/{skill_id}/run`.
+- `OfferHarvesterBrowserClient` runs a candidate Skill or saves selected public webpage text only
+  through the host's browser-evidence candidate endpoint.
 
-The package is an unpublished TypeScript-facing SDK skeleton: zero runtime dependencies, ESM
-JavaScript, and `.d.ts` declarations. It is not allowed to select a workspace, retain private
-profile documents, or turn a candidate into a trusted write.
+The package is an unpublished TypeScript-facing SDK: zero runtime dependencies, ESM JavaScript,
+and `.d.ts` declarations. It is not allowed to select a workspace, retain private profile
+documents, or turn a candidate into a trusted write.
 
 ## Forbidden Host Shortcuts
 

@@ -34,15 +34,16 @@ Python runner 第一版提供两个 adapter：
 
 ## JavaScript SDK
 
-`packages/sdk-js/` 为 Node 18+ 宿主提供同样的低风险边界，供未来 DSH 宿主、浏览器插件或独立
-Skill Web App 使用：
+`packages/sdk-js/` 为 Node 18+ 宿主和浏览器 client 提供同样的低风险边界：
 
 - `SkillRepository` 读取 catalog、manifest、schema 和 synthetic fixture。
 - `buildRequestPayload` 规范化当前三个 Product Skill 的 payload。
 - `LocalMockAdapter` 校验基于 fixture 的 candidate 流程。
 - `OfferHarvesterHttpAdapter` 只调用 `/api/plugin/skills/{skill_id}/run`。
+- `OfferHarvesterBrowserClient` 执行候选 Skill，或只通过宿主的浏览器证据候选接口保存用户选中的
+  公开网页文本。
 
-该 package 是尚未发布的 TypeScript-facing SDK 骨架：零运行时依赖、ESM JavaScript 和 `.d.ts`
+该 package 是尚未发布的 TypeScript-facing SDK：零运行时依赖、ESM JavaScript 和 `.d.ts`
 类型声明。它不能选择 workspace、保留私有 profile 原始资料，也不能把 candidate 变成可信写入。
 
 ## 禁止的宿主捷径

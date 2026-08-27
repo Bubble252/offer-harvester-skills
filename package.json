@@ -3,10 +3,14 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/sdk-js"
+    "packages/sdk-js",
+    "apps/web",
+    "apps/browser-extension"
   ],
   "scripts": {
     "test": "npm --prefix packages/sdk-js test",
-    "check": "npm --prefix packages/sdk-js run check"
+    "check": "npm --prefix packages/sdk-js run check",
+    "build:web": "npm --prefix apps/web run build",
+    "check:extension": "npm --prefix apps/browser-extension run check"
   }
 }

@@ -11,6 +11,7 @@ import {
   ensureCandidateBoundary,
   validateAgainstSchema,
 } from "../src/index.mjs";
+import { OfferHarvesterBrowserClient } from "../src/browser.mjs";
 
 const ROOT = new URL("../../..", import.meta.url).pathname;
 
@@ -116,4 +117,37 @@ test("rejects host responses that try to bypass confirmation", () => {
     }),
     HostAdapterError,
   );
+});
+
+test("browser client keeps webpage captures candidate-only", async () => {
+  const calls = [];
+  const client = new OfferHarvesterBrowserClient({
+    baseUrl: "http://127.0.0.1:8000",
+    token: "token-for-test",
+    fetchImpl: async (url, options) => {
+      calls.push({ url, options });
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return {
+            candidate_id: "browser_evidence_demo",
+            status: "candidate",
+            no_send: true,
+            requires_user_confirmation: true,
+          };
+        },
+      };
+    },
+  });
+
+  const result = await client.captureBrowserEvidence({
+    source_url: "https://example.edu/advisor",
+    page_title: "Advisor page",
+    selected_text: "Research interests: trustworthy AI.",
+  });
+
+  assert.equal(result.candidate_id, "browser_evidence_demo");
+  assert.equal(calls[0].url, "http://127.0.0.1:8000/api/plugin/browser/evidence-candidates");
+  assert.equal(calls[0].options.headers["X-Offer-Harvester-Plugin-Scopes"], "advisor:report");
 });

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Offer Harvester Browser Companion",
+  "version": "0.1.0",
+  "description": "Capture selected public webpage text as a reviewable Offer Harvester evidence candidate.",
+  "action": {
+    "default_title": "Offer Harvester Browser Companion",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/offer-harvester-logo.png",
+    "32": "icons/offer-harvester-logo.png",
+    "48": "icons/offer-harvester-logo.png",
+    "128": "icons/offer-harvester-logo.png"
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offer Harvester Browser Companion Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/offer-harvester-logo.png" alt="" width="42" height="42" />
+        <div>
+          <h1>Offer Harvester Browser Companion</h1>
+          <p>Connection settings</p>
+        </div>
+      </header>
+      <form id="settings">
+        <label>
+          <span>Offer Harvester URL</span>
+          <input id="api-base-url" type="url" placeholder="http://127.0.0.1:8000" required />
+        </label>
+        <label>
+          <span>Plugin token</span>
+          <input id="plugin-token" type="password" autocomplete="off" />
+        </label>
+        <button type="submit">Save connection</button>
+        <p id="status" role="status"></p>
+      </form>
+      <footer>Uses active-tab access only after you click Capture. It does not bypass login walls or send messages.</footer>
+    </main>
+    <script type="module" src="options.mjs"></script>
+  </body>
+</html>

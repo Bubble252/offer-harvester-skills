@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offer Harvester</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/offer-harvester-logo.png" alt="" width="32" height="32" />
+        <div>
+          <strong>Offer Harvester</strong>
+          <span>Browser Companion</span>
+        </div>
+        <button id="open-options" class="icon-button" title="Connection settings" aria-label="Connection settings">...</button>
+      </header>
+      <section class="capture">
+        <p id="page-title">Reading current tab...</p>
+        <p id="selection-status">Select public page text, then capture it.</p>
+        <textarea id="selection" rows="8" readonly placeholder="Selected page text appears here."></textarea>
+        <button id="capture" class="secondary">Capture selection</button>
+        <button id="save" class="primary" disabled>Save evidence candidate</button>
+        <p id="status" role="status"></p>
+      </section>
+      <footer>Candidate only. No send. User confirmation required.</footer>
+    </main>
+    <script type="module" src="popup.mjs"></script>
+  </body>
+</html>

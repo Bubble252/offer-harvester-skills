@@ -33,6 +33,9 @@ packages/
   sdk-js/
     src/
     tests/
+apps/
+  web/
+  browser-extension/
 ```
 
 每个 Skill 包包含：
@@ -52,7 +55,8 @@ packages/
 make verify
 ```
 
-该命令会运行 standalone readiness 检查、打印受 manifest 约束的导出清单、编译 Python 工具，并检查文本空白问题。
+该命令会运行 standalone readiness 检查、打印受 manifest 约束的导出清单、构建 Web App、打包浏览器
+扩展、编译 Python 工具，并检查文本空白问题。
 
 ## TypeScript-facing SDK
 
@@ -64,7 +68,8 @@ npm --prefix packages/sdk-js test
 ```
 
 SDK 提供 catalog / manifest 读取、轻量 JSON Schema 校验、请求 payload 构造、local mock
-adapter 和 Offer Harvester HTTP adapter。HTTP adapter 只调用 candidate endpoint，并拒绝不保留
+adapter、Offer Harvester HTTP adapter 和浏览器安全 host client。HTTP adapter 只调用 candidate
+endpoint，并拒绝不保留
 `no_send=true` 与 `requires_user_confirmation=true` 的宿主响应。
 
 ```js
@@ -84,8 +89,18 @@ const result = await adapter.run({
 });
 ```
 
-当前不是 npm registry 的公开发布版本。运行时使用 ESM JavaScript 和 `.d.ts` 类型声明，先固定
-契约；等 SDK 被真实宿主使用并稳定后，再加入 TypeScript 编译、bundle 和公开发布流程。
+当前不是 npm registry 的公开发布版本。SDK 使用 ESM JavaScript 和 `.d.ts` 类型声明；Vite
+应用已经是第一个真实浏览器消费者。公开 package 仍要在宿主兼容性连续两个版本稳定后手动发布。
+
+## 产品入口
+
+- [Skill Web App](docs/web-app.zh-CN.md)：React 工作台，支持本地演示候选项和可选 scoped-host
+  调用。
+- [浏览器伴侣扩展](docs/browser-extension.zh-CN.md)：Chrome/Edge MV3 扩展，把用户选中的公开网页
+  文本提交为未验证证据候选项。
+
+两个入口都复用 Offer Harvester logo 和浏览器安全 SDK；不能绕过宿主控制面、发信、自动抓取网页或把
+候选项提升为可信写入。
 
 ## 本地 CLI
 
@@ -127,4 +142,5 @@ HTTP 模式只调用 `/api/plugin/skills/{skill_id}/run`，并且仍要求宿主
 
 这些 Skill 设计为由 Offer Harvester Skill Lab 或 DeepSeek Harness adapter 这类宿主调用。见 [宿主集成](docs/host-integration.zh-CN.md)。
 
-它们当前还不是独立应用、已发布的 npm/PyPI 包、浏览器插件或 OAuth/邮件客户端。
+仓库现在已经包含本地 Web App 和可手动加载的 Chrome/Edge 扩展，但还不是已发布的 npm/PyPI 包、
+应用商店扩展或 OAuth/邮件客户端。

@@ -19,7 +19,8 @@
 
 ## 不代表什么
 
-standalone-ready 不等于已经是独立产品。当前包仍需要宿主 adapter 和 Offer Harvester 控制面来处理私有资料、证据审计、candidate 写入和用户确认。
+standalone-ready 不等于可以绕过宿主。当前包仍需要 Offer Harvester 控制面处理私有资料、证据审计、
+可信写入和用户确认。本地 Web App 与浏览器扩展可以执行或采集候选项，但不拥有可信状态。
 
 ## 校验
 
@@ -42,7 +43,6 @@ make verify
 
 ## SDK 里程碑
 
-仓库还包含 `packages/sdk-js/`：零依赖、Node 18+ 的 TypeScript-facing SDK 骨架。它把同一套
-manifest/schema 与 candidate-only 宿主边界提供给未来 DSH 宿主、浏览器插件和 Skill Web App。
-当前不是公开 npm 发布；只有 host 兼容性在至少两个兼容版本中得到验证后，才手动加入编译、bundle
-和 registry 发布流程。
+仓库还包含 `packages/sdk-js/`：零依赖、Node 18+ 的 TypeScript-facing SDK，并提供浏览器安全
+client。`apps/web/` 是 Vite React 工作台，`apps/browser-extension/` 是可手动加载的 Chrome/Edge
+MV3 扩展。公开 npm 发布和商店上架仍保持手动，直到 host 兼容性至少连续两个兼容版本得到验证。

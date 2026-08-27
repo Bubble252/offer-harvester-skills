@@ -19,7 +19,10 @@ A Skill is standalone-ready when it has:
 
 ## What It Does Not Mean
 
-Standalone-ready does not mean the Skill is already a standalone product. The current packages still require a host adapter and the Offer Harvester control plane for private data, evidence audit, candidate writes, and user confirmation.
+Standalone-ready does not mean the Skill can bypass a host. The current packages still require
+the Offer Harvester control plane for private data, evidence audit, trusted writes, and user
+confirmation. A local Web App and browser extension may execute or capture candidates, but do
+not own trusted state.
 
 ## Validation
 
@@ -43,7 +46,7 @@ This is a runner foundation, not a public PyPI release. Keep package publication
 ## SDK Milestone
 
 The repository also includes `packages/sdk-js/`, a zero-dependency Node 18+,
-TypeScript-facing SDK skeleton. It exposes the same manifest/schema and candidate-only host
-boundary for future DSH hosts, browser extensions, and Skill web apps. It is not a public npm
-release yet; keep compilation, bundling, and registry publication manual until host compatibility
-is proven across at least two compatible releases.
+TypeScript-facing SDK with a browser-safe client. `apps/web/` is a Vite React workbench and
+`apps/browser-extension/` is an unpacked Chrome/Edge MV3 extension. Public npm release and store
+publication remain manual until host compatibility is proven across at least two compatible
+releases.

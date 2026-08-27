@@ -1,0 +1,10 @@
+{
+  "name": "@offer-harvester/skills-browser-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/popup.mjs && node --check src/options.mjs && node --check src/background.mjs && node scripts/build.mjs && node --check dist/popup.mjs && node --check dist/vendor/browser.mjs"
+  }
+}
