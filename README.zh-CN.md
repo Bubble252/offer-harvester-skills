@@ -29,6 +29,10 @@ tools/
 docs/
   standalone-readiness.md
   host-integration.md
+packages/
+  sdk-js/
+    src/
+    tests/
 ```
 
 每个 Skill 包包含：
@@ -49,6 +53,39 @@ make verify
 ```
 
 该命令会运行 standalone readiness 检查、打印受 manifest 约束的导出清单、编译 Python 工具，并检查文本空白问题。
+
+## TypeScript-facing SDK
+
+仓库在 [`packages/sdk-js/`](packages/sdk-js/) 提供零依赖、Node 18+ 的 SDK 骨架。这是未来
+DSH 宿主、浏览器插件和独立 Skill Web App 共用的契约层。
+
+```bash
+npm --prefix packages/sdk-js test
+```
+
+SDK 提供 catalog / manifest 读取、轻量 JSON Schema 校验、请求 payload 构造、local mock
+adapter 和 Offer Harvester HTTP adapter。HTTP adapter 只调用 candidate endpoint，并拒绝不保留
+`no_send=true` 与 `requires_user_confirmation=true` 的宿主响应。
+
+```js
+import {
+  OfferHarvesterHttpAdapter,
+  SkillRepository,
+  buildRequestPayload,
+} from "@offer-harvester/skills";
+
+const repository = new SkillRepository({ root: "." });
+const adapter = new OfferHarvesterHttpAdapter(repository, {
+  baseUrl: "http://127.0.0.1:8000",
+});
+const result = await adapter.run({
+  skillId: "contact-email-coach",
+  payload: buildRequestPayload("contact-email-coach", { target_id: "target_demo" }),
+});
+```
+
+当前不是 npm registry 的公开发布版本。运行时使用 ESM JavaScript 和 `.d.ts` 类型声明，先固定
+契约；等 SDK 被真实宿主使用并稳定后，再加入 TypeScript 编译、bundle 和公开发布流程。
 
 ## 本地 CLI
 

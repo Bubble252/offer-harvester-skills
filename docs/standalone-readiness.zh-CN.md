@@ -39,3 +39,10 @@ make verify
 - `tests/`，用于 runner 与 adapter 兼容性检查。
 
 这只是 runner 基础，不是公开 PyPI 发布。等 host adapter 契约和 schema 兼容性至少连续两个版本稳定后，再手动发布 package。
+
+## SDK 里程碑
+
+仓库还包含 `packages/sdk-js/`：零依赖、Node 18+ 的 TypeScript-facing SDK 骨架。它把同一套
+manifest/schema 与 candidate-only 宿主边界提供给未来 DSH 宿主、浏览器插件和 Skill Web App。
+当前不是公开 npm 发布；只有 host 兼容性在至少两个兼容版本中得到验证后，才手动加入编译、bundle
+和 registry 发布流程。

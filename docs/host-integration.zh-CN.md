@@ -32,6 +32,19 @@ Python runner 第一版提供两个 adapter：
 - `LocalMockAdapter`：校验输入并返回 synthetic fixture 输出。
 - `OfferHarvesterHTTPAdapter`：调用 Offer Harvester 宿主的 `/api/plugin/skills/{skill_id}/run`，并拒绝不保持 `no_send=true` 和 `requires_user_confirmation=true` 的响应。
 
+## JavaScript SDK
+
+`packages/sdk-js/` 为 Node 18+ 宿主提供同样的低风险边界，供未来 DSH 宿主、浏览器插件或独立
+Skill Web App 使用：
+
+- `SkillRepository` 读取 catalog、manifest、schema 和 synthetic fixture。
+- `buildRequestPayload` 规范化当前三个 Product Skill 的 payload。
+- `LocalMockAdapter` 校验基于 fixture 的 candidate 流程。
+- `OfferHarvesterHttpAdapter` 只调用 `/api/plugin/skills/{skill_id}/run`。
+
+该 package 是尚未发布的 TypeScript-facing SDK 骨架：零运行时依赖、ESM JavaScript 和 `.d.ts`
+类型声明。它不能选择 workspace、保留私有 profile 原始资料，也不能把 candidate 变成可信写入。
+
 ## 禁止的宿主捷径
 
 宿主 adapter 不能让 Skill 结果绕过正常 Offer Harvester 复核门槛去发送邮件、提交申请、冒充推荐人、覆盖 confirmed facts 或提升 memory。

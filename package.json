@@ -1,0 +1,12 @@
+{
+  "name": "offer-harvester-skills-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/sdk-js"
+  ],
+  "scripts": {
+    "test": "npm --prefix packages/sdk-js test",
+    "check": "npm --prefix packages/sdk-js run check"
+  }
+}

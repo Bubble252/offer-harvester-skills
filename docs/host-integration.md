@@ -32,6 +32,20 @@ The Python runner provides two first adapters:
 - `LocalMockAdapter`: validates input and returns a synthetic fixture output.
 - `OfferHarvesterHTTPAdapter`: calls `/api/plugin/skills/{skill_id}/run` on an Offer Harvester host and rejects responses that do not preserve `no_send=true` and `requires_user_confirmation=true`.
 
+## JavaScript SDK
+
+`packages/sdk-js/` provides the same low-risk host boundary for Node 18+ hosts. It is intended
+for a future DSH host, browser extension, or standalone Skill web app:
+
+- `SkillRepository` loads the catalog, manifest, schemas, and synthetic fixtures.
+- `buildRequestPayload` normalizes the three current Product Skill payloads.
+- `LocalMockAdapter` validates a fixture-backed candidate flow.
+- `OfferHarvesterHttpAdapter` calls only `/api/plugin/skills/{skill_id}/run`.
+
+The package is an unpublished TypeScript-facing SDK skeleton: zero runtime dependencies, ESM
+JavaScript, and `.d.ts` declarations. It is not allowed to select a workspace, retain private
+profile documents, or turn a candidate into a trusted write.
+
 ## Forbidden Host Shortcuts
 
 Do not let a host adapter send email, submit applications, impersonate recommenders, overwrite confirmed facts, or promote memory from a Skill result without the normal Offer Harvester review gates.

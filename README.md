@@ -29,6 +29,10 @@ tools/
 docs/
   standalone-readiness.md
   host-integration.md
+packages/
+  sdk-js/
+    src/
+    tests/
 ```
 
 Each Skill package contains:
@@ -49,6 +53,42 @@ make verify
 ```
 
 This runs the standalone readiness checker, prints the manifest-bound export plan, compiles the Python tools, and checks staged text whitespace.
+
+## TypeScript-Facing SDK
+
+The repository includes a zero-dependency Node 18+ SDK skeleton at
+[`packages/sdk-js/`](packages/sdk-js/). It is the shared contract layer for future DSH hosts,
+browser extensions, and standalone Skill web apps.
+
+```bash
+npm --prefix packages/sdk-js test
+```
+
+It provides catalog and manifest loading, lightweight JSON Schema validation, request payload
+builders, a local mock adapter, and an Offer Harvester HTTP adapter. The HTTP adapter only calls
+the candidate endpoint and rejects a host response unless it preserves `no_send=true` and
+`requires_user_confirmation=true`.
+
+```js
+import {
+  OfferHarvesterHttpAdapter,
+  SkillRepository,
+  buildRequestPayload,
+} from "@offer-harvester/skills";
+
+const repository = new SkillRepository({ root: "." });
+const adapter = new OfferHarvesterHttpAdapter(repository, {
+  baseUrl: "http://127.0.0.1:8000",
+});
+const result = await adapter.run({
+  skillId: "contact-email-coach",
+  payload: buildRequestPayload("contact-email-coach", { target_id: "target_demo" }),
+});
+```
+
+This is not an npm registry release yet. The runtime uses ESM JavaScript with `.d.ts` declarations
+so the contract can stabilize before a TypeScript build, bundle, and public publication workflow
+are introduced.
 
 ## Local CLI
 

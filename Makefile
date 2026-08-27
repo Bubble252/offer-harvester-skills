@@ -1,13 +1,19 @@
 PYTHON ?= python3
 
-.PHONY: verify skills-check export-plan test
+.PHONY: verify skills-check export-plan test js-test js-check
 
-verify: skills-check export-plan test
+verify: skills-check export-plan test js-check js-test
 	$(PYTHON) -m compileall -q tools src tests
 	git diff --check
 
 test:
 	PYTHONPATH=src $(PYTHON) -m unittest discover -s tests
+
+js-check:
+	npm --prefix packages/sdk-js run check
+
+js-test:
+	npm --prefix packages/sdk-js test
 
 skills-check:
 	$(PYTHON) tools/check_product_skill_standalone_ready.py

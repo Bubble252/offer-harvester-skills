@@ -1,0 +1,25 @@
+{
+  "name": "@offer-harvester/skills",
+  "version": "0.1.0",
+  "description": "TypeScript-facing SDK for Offer Harvester Product Skill contracts.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "check": "node --check src/index.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

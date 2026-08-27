@@ -39,3 +39,11 @@ The repository now includes a Python package and CLI skeleton:
 - `tests/` for runner and adapter compatibility checks.
 
 This is a runner foundation, not a public PyPI release. Keep package publication manual until the host adapter contract and schema compatibility stay stable across at least two releases.
+
+## SDK Milestone
+
+The repository also includes `packages/sdk-js/`, a zero-dependency Node 18+,
+TypeScript-facing SDK skeleton. It exposes the same manifest/schema and candidate-only host
+boundary for future DSH hosts, browser extensions, and Skill web apps. It is not a public npm
+release yet; keep compilation, bundling, and registry publication manual until host compatibility
+is proven across at least two compatible releases.

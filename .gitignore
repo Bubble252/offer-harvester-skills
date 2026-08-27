@@ -10,6 +10,9 @@ dist/
 build/
 *.pyc
 *.egg-info/
+node_modules/
+npm-debug.log*
+*.tgz
 workspace/
 workspace.*/
 *.log
