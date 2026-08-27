@@ -1,0 +1,32 @@
+# 宿主集成
+
+[English](host-integration.md)
+
+Offer Harvester Skills 在包层面尽量保持宿主无关，但 Product Skill 需要宿主才能安全执行。
+
+## 宿主职责
+
+宿主必须提供：
+
+- target、profile、advisor 和 evidence 上下文；
+- 私有 profile 字段的确认状态；
+- 材料审查和 EvidenceAudit；
+- candidate-only 持久化；
+- 可见的 risk tags 和 blocked reasons；
+- 任何真实外部动作之前的用户复核步骤。
+
+## Adapter 契约
+
+宿主 adapter 应该：
+
+1. 读取 `skills/catalog.json`；
+2. 加载所选 `skill.manifest.json`；
+3. 根据 `schemas/input.schema.json` 校验输入；
+4. 执行宿主受控工作流；
+5. 根据 `schemas/output.schema.json` 校验输出；
+6. 只持久化 candidate execution 记录；
+7. 向用户展示证据和 no-send 边界。
+
+## 禁止的宿主捷径
+
+宿主 adapter 不能让 Skill 结果绕过正常 Offer Harvester 复核门槛去发送邮件、提交申请、冒充推荐人、覆盖 confirmed facts 或提升 memory。

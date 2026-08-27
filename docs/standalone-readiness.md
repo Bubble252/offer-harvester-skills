@@ -1,0 +1,30 @@
+# Standalone Readiness
+
+[简体中文](standalone-readiness.zh-CN.md)
+
+This repository makes three Product Skills ready for future independent release while keeping their current runtime boundary honest.
+
+## What Ready Means
+
+A Skill is standalone-ready when it has:
+
+- a concise `SKILL.md`;
+- UI metadata in `agents/openai.yaml`;
+- a human-readable contract in `references/contract.md`;
+- a `skill.manifest.json`;
+- JSON input and output schemas;
+- at least three fully synthetic fixtures covering `candidate`, `needs_review`, and `blocked`;
+- examples for public documentation;
+- a checker that proves these files exist and preserve no-send boundaries.
+
+## What It Does Not Mean
+
+Standalone-ready does not mean the Skill is already a standalone product. The current packages still require a host adapter and the Offer Harvester control plane for private data, evidence audit, candidate writes, and user confirmation.
+
+## Validation
+
+```bash
+make verify
+```
+
+The checker rejects missing manifests, missing schemas, insufficient fixture coverage, real-looking emails, URLs, API keys, unsafe writes, and accidental `README.md` files inside individual Skill folders.
