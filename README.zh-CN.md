@@ -89,8 +89,10 @@ const result = await adapter.run({
 });
 ```
 
-当前不是 npm registry 的公开发布版本。SDK 使用 ESM JavaScript 和 `.d.ts` 类型声明；Vite
-应用已经是第一个真实浏览器消费者。公开 package 仍要在宿主兼容性连续两个版本稳定后手动发布。
+SDK 已准备以 `@offer-harvester/skills@beta` 作为 npm 公开 Beta 发布。SDK 使用 ESM
+JavaScript 和 `.d.ts` 类型声明；Vite 应用已经是第一个真实浏览器消费者。稳定版 `1.0.0`
+仍保持手动发布，直到宿主兼容性至少连续两个版本保持稳定。参见
+[npm SDK 发布](docs/npm-release.zh-CN.md)。
 
 ## 产品入口
 
@@ -142,5 +144,5 @@ HTTP 模式只调用 `/api/plugin/skills/{skill_id}/run`，并且仍要求宿主
 
 这些 Skill 设计为由 Offer Harvester Skill Lab 或 DeepSeek Harness adapter 这类宿主调用。见 [宿主集成](docs/host-integration.zh-CN.md)。
 
-仓库现在已经包含本地 Web App 和可手动加载的 Chrome/Edge 扩展，但还不是已发布的 npm/PyPI 包、
-应用商店扩展或 OAuth/邮件客户端。
+仓库现在已经包含本地 Web App 和可手动加载的 Chrome/Edge 扩展。JavaScript SDK 已准备 npm
+公开 Beta 发布，但还不是 PyPI 包、应用商店扩展或 OAuth/邮件客户端。

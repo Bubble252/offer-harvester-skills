@@ -92,9 +92,10 @@ const result = await adapter.run({
 });
 ```
 
-This is not an npm registry release yet. The SDK uses ESM JavaScript with `.d.ts` declarations;
-the Vite application is the first real browser consumer, while public package publication remains
-manual until host compatibility has stayed stable across two releases.
+The SDK is prepared for public beta distribution as `@offer-harvester/skills@beta`. It uses ESM
+JavaScript with `.d.ts` declarations; the Vite application is the first real browser consumer.
+Stable `1.0.0` publication remains manual until host compatibility has stayed stable across two
+releases. See [npm SDK Release](docs/npm-release.md).
 
 ## Product Surfaces
 
@@ -146,5 +147,6 @@ HTTP mode only calls `/api/plugin/skills/{skill_id}/run` and still requires the 
 
 These Skills are designed to be called by a host such as Offer Harvester Skill Lab or a DeepSeek Harness adapter. See [Host Integration](docs/host-integration.md).
 
-The repository now includes a local Web App and unpacked Chrome/Edge extension. It is not yet a
-published npm/PyPI package, a store-listed extension, or an OAuth/email client.
+The repository now includes a local Web App and unpacked Chrome/Edge extension. The JavaScript SDK
+is prepared for an npm public beta; it is not a PyPI package, store-listed extension, or an
+OAuth/email client.

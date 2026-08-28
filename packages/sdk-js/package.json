@@ -1,9 +1,24 @@
 {
   "name": "@offer-harvester/skills",
-  "version": "0.1.0",
+  "version": "0.1.0-beta.1",
   "description": "TypeScript-facing SDK for Offer Harvester Product Skill contracts.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bubble252/offer-harvester-skills.git",
+    "directory": "packages/sdk-js"
+  },
+  "bugs": {
+    "url": "https://github.com/Bubble252/offer-harvester-skills/issues"
+  },
+  "homepage": "https://github.com/Bubble252/offer-harvester-skills#readme",
+  "keywords": [
+    "offer-harvester",
+    "agent-skills",
+    "graduate-application",
+    "evidence-audit"
+  ],
   "main": "./src/index.mjs",
   "types": "./src/index.d.ts",
   "exports": {
@@ -17,8 +32,14 @@
     }
   },
   "files": [
-    "src"
+    "src",
+    "README.md",
+    "CHANGELOG.md"
   ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
+  },
   "scripts": {
     "check": "node --check src/index.mjs && node --check src/core.mjs && node --check src/browser.mjs",
     "test": "node --test tests/*.test.mjs"
